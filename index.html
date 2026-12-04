@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>相関図メーカー（単一HTMLサンプル）</title>
+  <title>相関図メーカー｜ブラウザだけで人物相関図・関係図を作成</title>
   <style>
     :root {
       --bg: #eef2f6;
@@ -12,7 +12,6 @@
       --muted: #64748b;
       --primary: #0f766e;
       --primary-hover: #115e59;
-      --pro: #b45309;
       --border: #cbd5e1;
       --danger: #dc2626;
     }
@@ -53,41 +52,18 @@
       font-size: 1.05rem;
     }
 
-    .badge-mode {
+    .badge-free {
       font-size: 0.75rem;
       background: #ccfbf1;
       color: var(--primary);
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 700;
     }
 
-    .plan-switch {
-      display: inline-flex;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 8px;
-      gap: 3px;
-    }
-
-    .plan-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 10px;
-      border-radius: 6px;
+    .header-note {
       font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .plan-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-    }
-
-    .plan-btn.pro.active {
-      color: var(--pro);
+      color: var(--muted);
     }
 
     .workspace {
@@ -280,13 +256,9 @@
   <header>
     <div class="brand">
       <h1>相関図メーカー</h1>
-      <span class="badge-mode">相関図専用</span>
+      <span class="badge-free">無料版</span>
     </div>
-
-    <div class="plan-switch" title="開発確認用の切り替えスイッチ">
-      <button type="button" class="plan-btn active" id="planFree">無料版表示</button>
-      <button type="button" class="plan-btn pro" id="planPro">有料版プレビュー</button>
-    </div>
+    <span class="header-note">登録不要・ブラウザ完結・PNG画像保存</span>
   </header>
 
   <div class="workspace">
@@ -302,38 +274,9 @@
         </div>
         <div class="row-2">
           <button type="button" class="btn btn-primary" id="addCardBtn">＋ カード追加</button>
-          <button type="button" class="btn btn-sub locked" id="addGroupBtn" disabled>＋ 陣営枠 🔒</button>
+          <button type="button" class="btn btn-sub locked" disabled title="有料版（Pro）で解放される機能です">＋ 陣営枠 🔒</button>
         </div>
-        <div class="hint" id="freeLimitHint">無料版：カード最大5枚／正方形・正円カット対応</div>
-      </div>
-
-      <!-- 選択中の陣営枠編集 -->
-      <div class="box" id="groupEditorBox" style="display:none;">
-        <div class="box-title">
-          <span>選択中の陣営枠を編集</span>
-          <span id="selectedGroupBadge" style="font-size:0.74rem;color:#b45309;">編集中</span>
-        </div>
-        <div class="field">
-          <label for="groupLabelInput">陣営名・グループ名</label>
-          <input type="text" id="groupLabelInput" placeholder="例：〇〇組織 / 〇〇陣営" />
-        </div>
-        <div class="row-2 field">
-          <div>
-            <label for="groupColorSelect">枠の色</label>
-            <select id="groupColorSelect">
-              <option value="rgba(219, 234, 254, 0.65)">ブルー系</option>
-              <option value="rgba(254, 226, 226, 0.65)">レッド系</option>
-              <option value="rgba(220, 252, 231, 0.65)">グリーン系</option>
-              <option value="rgba(254, 243, 199, 0.7)">イエロー系</option>
-              <option value="rgba(243, 232, 255, 0.65)">パープル系</option>
-              <option value="rgba(241, 245, 249, 0.8)">グレー系</option>
-            </select>
-          </div>
-          <div style="display:flex;align-items:flex-end;">
-            <button type="button" class="btn btn-danger" id="deleteGroupBtn">陣営枠を削除</button>
-          </div>
-        </div>
-        <div class="hint">キャンバス上でドラッグすると位置を自由に動かせます。</div>
+        <div class="hint">無料版：カード最大5枚／正方形・正円カット対応（🔒は有料版機能）</div>
       </div>
 
       <!-- 選択中のカード編集 -->
@@ -358,8 +301,8 @@
           <div class="shape-grid">
             <button type="button" class="shape-btn active" data-shape="square">正方形</button>
             <button type="button" class="shape-btn" data-shape="circle">正円</button>
-            <button type="button" class="shape-btn locked" data-shape="rect" disabled>長方形 🔒</button>
-            <button type="button" class="shape-btn locked" data-shape="oval" disabled>縦長楕円 🔒</button>
+            <button type="button" class="shape-btn locked" disabled title="有料版（Pro）で解放される機能です">長方形 🔒</button>
+            <button type="button" class="shape-btn locked" disabled title="有料版（Pro）で解放される機能です">縦長楕円 🔒</button>
           </div>
         </div>
 
@@ -435,8 +378,7 @@
     <main class="canvas-wrap">
       <canvas id="diagramCanvas" width="960" height="640"></canvas>
       <div class="status-bar">
-        <span>操作：カード・陣営枠をドラッグして自由配置できます</span>
-        <span id="proStatusText">現在：無料版モード（ロック機能はグレー表示）</span>
+        <span>操作：キャンバス上のカードをクリックして選択／ドラッグで自由配置できます</span>
       </div>
     </main>
   </div>
@@ -445,13 +387,12 @@
     const canvas = document.getElementById('diagramCanvas');
     const ctx = canvas.getContext('2d');
 
-    let isPro = false;
+    const MAX_FREE_CARDS = 5;
     let nextCardId = 1;
-    let nextGroupId = 1;
     let selectedCardId = null;
-    let selectedGroupId = null;
-
-    let draggingTarget = null;
+    let draggingCard = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
 
     let cards = [
       {
@@ -491,142 +432,24 @@
       { id: 2, from: 3, to: 1, label: '対立', style: 'arrow-red' }
     ];
 
-    let groups = [];
-
     const diagramTitleInput = document.getElementById('diagramTitle');
     const cardNameInput = document.getElementById('cardName');
     const cardSubInput = document.getElementById('cardSub');
     const cardImageInput = document.getElementById('cardImageInput');
     const plateColorSelect = document.getElementById('plateColor');
-    const shapeBtns = document.querySelectorAll('.shape-btn');
+    const shapeBtns = document.querySelectorAll('.shape-btn[data-shape]');
     const fromSelect = document.getElementById('fromSelect');
     const toSelect = document.getElementById('toSelect');
     const edgeListSelect = document.getElementById('edgeListSelect');
     const cardCountLabel = document.getElementById('cardCountLabel');
     const selectedCardBadge = document.getElementById('selectedCardBadge');
 
-    const groupEditorBox = document.getElementById('groupEditorBox');
-    const groupLabelInput = document.getElementById('groupLabelInput');
-    const groupColorSelect = document.getElementById('groupColorSelect');
-    const selectedGroupBadge = document.getElementById('selectedGroupBadge');
-
-    function updatePlanUI() {
-      document.getElementById('planFree').classList.toggle('active', !isPro);
-      document.getElementById('planPro').classList.toggle('active', isPro);
-
-      const addGroupBtn = document.getElementById('addGroupBtn');
-      addGroupBtn.disabled = !isPro;
-      addGroupBtn.classList.toggle('locked', !isPro);
-      addGroupBtn.textContent = isPro ? '＋ 陣営枠' : '＋ 陣営枠 🔒';
-
-      shapeBtns.forEach(btn => {
-        const shape = btn.dataset.shape;
-        if (shape === 'rect' || shape === 'oval') {
-          btn.disabled = !isPro;
-          btn.classList.toggle('locked', !isPro);
-          btn.textContent = shape === 'rect'
-            ? (isPro ? '長方形' : '長方形 🔒')
-            : (isPro ? '縦長楕円' : '縦長楕円 🔒');
-        }
-      });
-
-      document.getElementById('freeLimitHint').textContent = isPro
-        ? '有料版プレビュー：全カット形状・陣営枠・カード無制限'
-        : '無料版：カード最大5枚／正方形・正円カット対応';
-
-      document.getElementById('proStatusText').textContent = isPro
-        ? '現在：有料版プレビュー（全ボタン解放状態）'
-        : '現在：無料版モード（有料機能はボタン表示＋ロック状態）';
-
-      updateCardCount();
-      draw();
-    }
-
-    document.getElementById('planFree').addEventListener('click', () => {
-      isPro = false;
-      updatePlanUI();
-    });
-
-    document.getElementById('planPro').addEventListener('click', () => {
-      isPro = true;
-      updatePlanUI();
-    });
-
-    document.getElementById('addGroupBtn').addEventListener('click', () => {
-      if (!isPro) return;
-      const colors = [
-        'rgba(219, 234, 254, 0.65)',
-        'rgba(254, 226, 226, 0.65)',
-        'rgba(220, 252, 231, 0.65)'
-      ];
-      const idx = groups.length;
-      const newGroup = {
-        id: nextGroupId++,
-        label: `陣営 ${idx + 1}`,
-        x: 60 + idx * 36,
-        y: 75 + idx * 28,
-        w: 300,
-        h: 470,
-        color: colors[idx % colors.length]
-      };
-      groups.push(newGroup);
-      selectedGroupId = newGroup.id;
-      selectedCardId = null;
-      syncGroupEditor();
-      syncCardEditor();
-      draw();
-    });
-
-    function syncGroupEditor() {
-      const grp = groups.find(g => g.id === selectedGroupId);
-      if (!grp) {
-        groupEditorBox.style.display = 'none';
-        return;
-      }
-      groupEditorBox.style.display = 'block';
-      selectedGroupBadge.textContent = `陣営ID:${grp.id}`;
-      groupLabelInput.value = grp.label;
-      groupColorSelect.value = grp.color;
-    }
-
-    groupLabelInput.addEventListener('input', () => {
-      const grp = groups.find(g => g.id === selectedGroupId);
-      if (!grp) return;
-      grp.label = groupLabelInput.value;
-      draw();
-    });
-
-    groupColorSelect.addEventListener('change', () => {
-      const grp = groups.find(g => g.id === selectedGroupId);
-      if (!grp) return;
-      grp.color = groupColorSelect.value;
-      draw();
-    });
-
-    document.getElementById('deleteGroupBtn').addEventListener('click', () => {
-      if (!selectedGroupId) return;
-      groups = groups.filter(g => g.id !== selectedGroupId);
-      selectedGroupId = groups.length ? groups[groups.length - 1].id : null;
-      syncGroupEditor();
-      draw();
-    });
-
-    function getCardDimensions(shape) {
-      switch (shape) {
-        case 'rect':
-          return { imgW: 136, imgH: 88, plateW: 146 };
-        case 'oval':
-          return { imgW: 86, imgH: 122, plateW: 126 };
-        case 'circle':
-        case 'square':
-        default:
-          return { imgW: 96, imgH: 96, plateW: 126 };
-      }
+    function getCardDimensions() {
+      return { imgW: 96, imgH: 96, plateW: 126 };
     }
 
     function updateCardCount() {
-      const max = isPro ? '無制限' : '5枚';
-      cardCountLabel.textContent = `${cards.length} / ${max}`;
+      cardCountLabel.textContent = `${cards.length} / ${MAX_FREE_CARDS}枚`;
     }
 
     function syncCardEditor() {
@@ -687,8 +510,8 @@
     }
 
     document.getElementById('addCardBtn').addEventListener('click', () => {
-      if (!isPro && cards.length >= 5) {
-        alert('無料版ではカードは最大5枚まで作成できます。');
+      if (cards.length >= MAX_FREE_CARDS) {
+        alert(`無料版ではカードは最大${MAX_FREE_CARDS}枚まで作成できます。`);
         return;
       }
       const newCard = {
@@ -703,10 +526,8 @@
       };
       cards.push(newCard);
       selectedCardId = newCard.id;
-      selectedGroupId = null;
       refreshSelects();
       syncCardEditor();
-      syncGroupEditor();
       draw();
     });
 
@@ -744,7 +565,6 @@
 
     shapeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        if (btn.disabled) return;
         const card = cards.find(c => c.id === selectedCardId);
         if (!card) return;
         card.shape = btn.dataset.shape;
@@ -838,22 +658,6 @@
         }
       }
 
-      groups.forEach(g => {
-        ctx.fillStyle = g.color;
-        ctx.fillRect(g.x, g.y, g.w, g.h);
-
-        ctx.strokeStyle = (g.id === selectedGroupId) ? '#b45309' : '#94a3b8';
-        ctx.lineWidth = (g.id === selectedGroupId) ? 2.5 : 1.5;
-        ctx.strokeRect(g.x, g.y, g.w, g.h);
-
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(g.x, g.y, Math.min(g.w, 180), 26);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.textAlign = 'left';
-        ctx.fillText(g.label || '陣営枠', g.x + 8, g.y + 17, Math.min(g.w - 16, 164));
-      });
-
       const titleText = diagramTitleInput.value.trim();
       if (titleText) {
         ctx.fillStyle = '#0f172a';
@@ -864,6 +668,7 @@
         ctx.fillText(titleText, canvas.width / 2, 30);
       }
 
+      // 関係線
       edges.forEach(edge => {
         const c1 = cards.find(c => c.id === edge.from);
         const c2 = cards.find(c => c.id === edge.to);
@@ -916,8 +721,9 @@
         }
       });
 
+      // カード
       cards.forEach(card => {
-        const { imgW, imgH, plateW } = getCardDimensions(card.shape);
+        const { imgW, imgH, plateW } = getCardDimensions();
         const imgX = card.x - imgW / 2;
         const imgY = card.y - imgH / 2 - 12;
 
@@ -939,8 +745,6 @@
         ctx.beginPath();
         if (card.shape === 'circle') {
           ctx.arc(card.x, imgY + imgH / 2, imgW / 2, 0, Math.PI * 2);
-        } else if (card.shape === 'oval') {
-          ctx.ellipse(card.x, imgY + imgH / 2, imgW / 2, imgH / 2, 0, 0, Math.PI * 2);
         } else {
           ctx.rect(imgX, imgY, imgW, imgH);
         }
@@ -1004,7 +808,7 @@
     function hitTestCard(px, py) {
       for (let i = cards.length - 1; i >= 0; i--) {
         const c = cards[i];
-        const { imgH, plateW } = getCardDimensions(c.shape);
+        const { imgH, plateW } = getCardDimensions();
         const top = c.y - imgH / 2 - 12;
         const bottom = top + imgH + 38;
         const left = c.x - plateW / 2;
@@ -1016,70 +820,30 @@
       return null;
     }
 
-    function hitTestGroup(px, py) {
-      for (let i = groups.length - 1; i >= 0; i--) {
-        const g = groups[i];
-        if (px >= g.x && px <= g.x + g.w && py >= g.y && py <= g.y + g.h) {
-          return g;
-        }
-      }
-      return null;
-    }
-
     function onPointerDown(e) {
       const pos = getPointerPos(e);
-
       const hitCard = hitTestCard(pos.x, pos.y);
       if (hitCard) {
         selectedCardId = hitCard.id;
-        selectedGroupId = null;
-        draggingTarget = {
-          type: 'card',
-          item: hitCard,
-          offsetX: pos.x - hitCard.x,
-          offsetY: pos.y - hitCard.y
-        };
-        syncCardEditor();
-        syncGroupEditor();
-        draw();
-        return;
-      }
-
-      const hitGroup = hitTestGroup(pos.x, pos.y);
-      if (hitGroup) {
-        selectedGroupId = hitGroup.id;
-        selectedCardId = null;
-        draggingTarget = {
-          type: 'group',
-          item: hitGroup,
-          offsetX: pos.x - hitGroup.x,
-          offsetY: pos.y - hitGroup.y
-        };
-        syncGroupEditor();
+        draggingCard = hitCard;
+        dragOffsetX = pos.x - hitCard.x;
+        dragOffsetY = pos.y - hitCard.y;
         syncCardEditor();
         draw();
       }
     }
 
     function onPointerMove(e) {
-      if (!draggingTarget) return;
+      if (!draggingCard) return;
       e.preventDefault();
       const pos = getPointerPos(e);
-
-      if (draggingTarget.type === 'card') {
-        const c = draggingTarget.item;
-        c.x = Math.max(70, Math.min(canvas.width - 70, pos.x - draggingTarget.offsetX));
-        c.y = Math.max(85, Math.min(canvas.height - 55, pos.y - draggingTarget.offsetY));
-      } else if (draggingTarget.type === 'group') {
-        const g = draggingTarget.item;
-        g.x = Math.max(10, Math.min(canvas.width - g.w - 10, pos.x - draggingTarget.offsetX));
-        g.y = Math.max(52, Math.min(canvas.height - g.h - 10, pos.y - draggingTarget.offsetY));
-      }
+      draggingCard.x = Math.max(70, Math.min(canvas.width - 70, pos.x - dragOffsetX));
+      draggingCard.y = Math.max(85, Math.min(canvas.height - 55, pos.y - dragOffsetY));
       draw();
     }
 
     function onPointerUp() {
-      draggingTarget = null;
+      draggingCard = null;
     }
 
     canvas.addEventListener('mousedown', onPointerDown);
@@ -1092,9 +856,7 @@
 
     document.getElementById('exportPngBtn').addEventListener('click', () => {
       const prevCard = selectedCardId;
-      const prevGroup = selectedGroupId;
       selectedCardId = null;
-      selectedGroupId = null;
       draw();
 
       const link = document.createElement('a');
@@ -1103,15 +865,13 @@
       link.click();
 
       selectedCardId = prevCard;
-      selectedGroupId = prevGroup;
       draw();
     });
 
     selectedCardId = cards[0].id;
     refreshSelects();
     syncCardEditor();
-    syncGroupEditor();
-    updatePlanUI();
+    draw();
   </script>
 </body>
 </html>
